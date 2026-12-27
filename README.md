@@ -1,6 +1,8 @@
 # e2e-job-scraper
 
-**Job postings scraper toolkit** — fetch a company's open roles, filter by location, and extract structured signals (years of experience, salary range, remote/hybrid) with regex patterns. Built as the data-collection layer for the [resume-agent](https://github.com/summersalt827/resume-agent) pipeline.
+**End-to-end job scraping pipeline** — collect job postings from careers pages and ATS APIs, then feed the structured data into the [resume-agent](https://github.com/summersalt827/resume-agent) matching and scoring workflow.
+
+The data-collection layer of an AI job-search agent: **scrape → filter → extract signals → match**.
 
 ## What's inside
 
@@ -19,7 +21,7 @@ python hud_scraper.py
 
 Output: total jobs → SG/Remote count → per-department breakdown → first 5 roles.
 
-## The three regex patterns (reusable)
+## Reusable extraction patterns
 
 ```python
 years_pat   = r"(\d+)\+\s*years"          # "3+ years of experience" → 3
