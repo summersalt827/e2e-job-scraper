@@ -15,15 +15,17 @@ def fetch_forum():
         headers={"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)"},
     )
     data = json.load(urllib.request.urlopen(req, timeout=20))
+    users = {u["id"]: u["username"] for u in data["users"]}
     leads = []
     for t in data["topic_list"]["topics"][:60]:
         title = html.unescape(t["title"])
         if KW.search(title):
+            op_id = (t.get("posters") or [{}])[0].get("user_id")
             leads.append({
                 "source": "n8n-forum",
                 "title": title,
                 "url": f"https://community.n8n.io/t/{t['slug']}/{t['id']}",
-                "author": t.get("last_poster_username") or "",
+                "author": users.get(op_id, ""),
                 "date": (t.get("created_at") or "")[:10],
                 "channel": "forum 回帖/私信",
             })
