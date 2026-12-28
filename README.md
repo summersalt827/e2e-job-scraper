@@ -4,6 +4,12 @@
 
 The data-collection layer of an AI job-search agent: **scrape → filter → extract signals → match**.
 
+## Use cases
+
+- **Scan a company's careers page without clicking through every role** — load the jobs JSON/HTML, filter Singapore/Remote, group by department, get the roles that matter.
+- **Extract structured signals from messy job posts** — years / salary / remote pulled by regex, not an LLM: deterministic, free, and auditable.
+- **Feed a job-application pipeline** — structured results flow into resume-agent's application pool (`data/applications.json`) → six-dimension JD match scoring → tailored resume.
+
 ## What's inside
 
 | File | Purpose |
@@ -34,6 +40,12 @@ remote_pat  = r"singapore|remote|hybrid"  # location signal
 - [ ] Generalize to any Ashby-hosted careers page
 - [ ] Feed structured results into resume-agent's application pool (`data/applications.json`)
 - [ ] MySQL migration for the applications ledger
+
+## Same pattern, your workflow
+
+We build scrapers and agent pipelines for business workflows with an evaluation discipline — assertions on every extraction, a human approval gate on anything irreversible. **Free workflow audit**: describe the data task you want automated and get a written breakdown of how we'd structure it.
+
+→ [github.com/summersalt827](https://github.com/summersalt827) · issues and DMs welcome
 
 ## License
 
