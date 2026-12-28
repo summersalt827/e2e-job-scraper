@@ -15,6 +15,7 @@ The data-collection layer of an AI job-search agent: **scrape → filter → ext
 | File | Purpose |
 |------|---------|
 | `hud_scraper.py` | HUD careers pipeline: load jobs JSON → filter Singapore/Remote → group by department → extract years/salary/remote via regex |
+| `demand_scraper.py` | Demand-side lead harvester: n8n community forum latest topics + GitHub issues filtered by help-intent keywords → `leads_YYYY-MM-DD.md` |
 | `hud_jobs_api.json` | Sample HUD jobs payload |
 | `hud_jobs_ashby.html` / `hud_careers.html` | Page snapshots for scraping experiments |
 
